@@ -35,8 +35,19 @@ Click **Add** and then complete the following fields:
 | Phone | Enter a phone number for the user (optional). |
 | Description | Enter a description for the user (optional). | 
 
+### Sign in
 
+Users sign in to DynamicLink in two steps: 
 
-When the user signs in, their username will be a combination of the username you entered above and your organization's tenant ID. 
+1. On the first screen, enter your organization's tenant name.
+2. On the second screen, enter the username and password.
 
-For example, if you enter `john` as the username and your tenant is `EXAMPLE_1`, John would sign in as `john@EXAMPLE-1`
+For example, if you enter `john` as the username and your tenant is `EXAMPLE_1`, John would enter `EXAMPLE_1` on the first screen, and then `john` and his password on the second screen.
+
+<Tip>
+  After entering the tenant name, you can bookmark the sign-in page you're redirected to. The bookmark skips the tenant step the next time you sign in.
+</Tip>
+
+<Note>
+  Before DynamicLink 2.16, users signed in with a combined username and tenant (for example, `john@EXAMPLE_1`). This format no longer works.
+</Note>

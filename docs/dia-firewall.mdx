@@ -12,11 +12,15 @@ The DIA Firewall comes with a secure default policy:
 
 This default configuration ensures that your network can access the internet while protecting it from unauthorized external access. You can create custom rules to modify this behavior as needed.
 
+<Note>
+  DIA Firewall can't be used on [DIA BGP](dia-bgp) connections that have asymmetric routing enabled. Asymmetric routing also turns off DDoS protection and network insights for the connection.
+</Note>
+
 ## Prerequisites
 
 Go to **Services \> My Services** and ensure the **DIA Firewall** and (optionally) **Web Filtering** services are enabled.
 
-If you want to be able to apply rules to a pre-defined group of IP addresses, you should first create a [Group](group) to represent those subnets.
+If you want to be able to apply rules to a pre-defined group of IP addresses, you should first create a [Group](groups) to represent those subnets.
 
 ## Create a DIA Firewall rule
 
@@ -62,7 +66,7 @@ Select **Incoming** to create a rule for a traffic source (where the traffic ori
 | **Source Port**                                 | Source port number or range (optional)                                                                                                                                       | `1024-65535` or `22`                      |
 | **Destination Port**                            | Destination port number or range (optional)                                                                                                                                  | `443` (HTTPS), `22` (SSH), `80` (HTTP)    |
 | **Source**                                      | Enter a source IP prefix, select a [Group](groups), or select a pre-defined website (optional)                                                                               | `192.168.1.0/24` or `0.0.0.0/0` (all IPs) |
-| **DIA IP Connections** <br />**DIA IP Address** | The DIA connection or connections to which this rule applies                                                                                                                 | -                                         |
+| **DIA IP Connections**<br />**DIA IP Address** | The DIA connection or connections to which this rule applies | - |
 | **Action**                                      | What to do when traffic matches this rule                                                                                                                                    | **Allow** (permit) or **Block** (deny)    |
 
 #### Outgoing rule
@@ -75,9 +79,17 @@ Select **Outgoing** to create a rule for a traffic destination (where the traffi
 | **Protocol**                                    | Transport layer protocol                                                                                                                                                          | `TCP`, `UDP`, `ICMP`, or `Any`            |
 | **Source Port**                                 | Source port number or range (optional)                                                                                                                                            | `1024-65535` or `22`                      |
 | **Destination Port**                            | Destination port number or range (optional)                                                                                                                                       | `443` (HTTPS), `22` (SSH), `80` (HTTP)    |
-| **DIA IP Connections** <br />**DIA IP Address** | The DIA connection or connections to which this rule applies                                                                                                                      | -                                         |
+| **DIA IP Connections**<br />**DIA IP Address** | The DIA connection or connections to which this rule applies | - |
 | **Destination**                                 | Enter a destination IP prefix, select a [Group](groups), or select a pre-defined website (optional)                                                                               | `192.168.1.0/24` or `0.0.0.0/0` (all IPs) |
 | **Action**                                      | What to do when traffic matches this rule                                                                                                                                         | **Allow** (permit) or **Block** (deny)    |
+
+## View DIA Firewall rule statistics
+
+Select **Services > DIA Firewall** to see your rules and their statistics. You can:
+
+- **Filter by rule type**: Show only **Allow**, **Block**, or **Web filtering** rules.
+- **See when a rule last changed**: The **Last changed** column shows when each rule was last updated, which helps when you're tracking down the cause of a recent change in traffic.
+- **Navigate and filter statistics**: Use the statistics layout to review how much traffic matches each rule.
 
 ## Understanding rule processing
 

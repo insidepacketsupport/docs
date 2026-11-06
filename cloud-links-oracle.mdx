@@ -1,0 +1,95 @@
+---
+title: "Cloud Link to Oracle FastConnect"
+sidebarTitle: "Cloud Link to Oracle"
+---
+
+Oracle Cloud Infrastructure (OCI) FastConnect provides a private, dedicated connection between your network and Oracle Cloud, bypassing the public internet. A Cloud Link to Oracle FastConnect creates a Layer 2 (Ethernet) connection from your DynamicLink port to your Oracle virtual circuit.
+
+With a Layer 2 connection, you configure BGP directly between your own equipment and Oracle. If you want DynamicLink to handle routing instead, use a [Cloud Router](cloud-router) connection. See [Layer 2 vs. Layer 3](l2-l3) to help you decide.
+
+## Prerequisites
+
+Before creating an Oracle FastConnect connection, ensure you have:
+
+- An active Oracle Cloud account with permissions to manage FastConnect and networking resources.
+- A Virtual Cloud Network (VCN) in your Oracle Cloud tenancy.
+- A Dynamic Routing Gateway (DRG) attached to your VCN, with a route rule in the VCN route table that sends traffic to the DRG. For more information, see [Oracle - Dynamic Routing Gateways](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingDRGs.htm).
+- A DynamicLink port with available bandwidth.
+- Network equipment on your side that supports BGP.
+
+## Step 1: Create a FastConnect virtual circuit in Oracle Cloud
+
+1. Log in to the Oracle Cloud Console.
+2. Open the navigation menu and select **Networking > Customer connectivity > FastConnect**.
+3. Click **Create FastConnect**.
+4. For **Connection type**, select **FastConnect partner**.
+5. For **Redundancy level**, choose whether to create a single virtual circuit or redundant virtual circuits, and then click **Next**.
+
+<Tip>
+  For production workloads, create redundant virtual circuits on separate DynamicLink ports. See [Oracle - FastConnect Redundancy Best Practices](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/fastconnectresiliency.htm).
+</Tip>
+
+6. Complete the following fields:
+
+| Field | Description |
+| --- | --- |
+| **Virtual circuit name** | A name for this connection. |
+| **Partner** | Select **Zayo**. |
+| **Virtual circuit type** | Select **Private virtual circuit**. |
+| **Traffic** | Select **All traffic**. |
+| **Dynamic routing gateway** | Select the DRG attached to your VCN. |
+| **Provisioned bandwidth** | Select the bandwidth for this connection. |
+
+7. Scroll down to the BGP parameters and complete the following fields:
+
+| Field | Description |
+| --- | --- |
+| **Customer BGP IP address** | The IP address you'll configure on your own equipment for BGP peering. Use a subnet between `/28` and `/31`. |
+| **Oracle BGP IP address** | The Oracle-side IP address for BGP peering, in the same subnet. |
+| **Customer BGP ASN** | The ASN configured on your equipment. This can be a public or private ASN. |
+| **BGP MD5 authentication key** | (Optional) A shared password to protect the BGP session. |
+| **Bidirectional forwarding detection** | (Optional) Enable BFD for faster failure detection. |
+| **MTU** | We recommend **9000** (jumbo frames). |
+
+8. If you chose redundant virtual circuits, complete the same fields for the second virtual circuit.
+9. Click **Create**.
+
+After Oracle creates the virtual circuit, its status is **Pending Partner**. Copy the **OCID** of each virtual circuit. You'll need it to create the connection in DynamicLink.
+
+## Step 2: Create the connection in DynamicLink
+
+Once you have your OCID from Oracle Cloud, return to the DynamicLink portal.
+
+Navigate to **Build Your Network > Ports**. Click **Add a Connection** in the upper right or click **Add connection** next to the port you are using.
+
+Complete the following fields:
+
+**"A" Port**
+
+Select **Customer Port** and then complete the following fields:
+
+| Field | Description |
+| --- | --- |
+| **Port** | Select your source port. |
+| **VLAN** | Enter an available VLAN. |
+| **BW** | Leave the default. This is filled in automatically from the OCID details. |
+
+**"Z" Port**
+
+Select **Cloud Connection** and then select **Oracle**. Complete the following fields:
+
+| Field | Description |
+| --- | --- |
+| **Virtual Circuit OCID** | Enter the OCID you copied from the Oracle Cloud Console. |
+
+Enter a connection name and then click **Add**.
+
+If you created redundant virtual circuits, repeat this step with the second OCID, and select a different port for redundancy.
+
+## Step 3: Verify the connection and configure BGP
+
+Return to the Oracle Cloud Console and open your FastConnect connection. The status changes to **Provisioning**, and then to **Provisioned** after a few minutes.
+
+Once the connection is provisioned, configure BGP on your equipment using the customer BGP IP address, Oracle BGP IP address, ASN, and MD5 key (if used) from Step 1. Oracle's BGP ASN is `31898` for most commercial regions.
+
+When the BGP session is established, the BGP state in the Oracle Cloud Console changes to **Up**. For troubleshooting, see [Oracle - FastConnect Troubleshooting](https://docs.oracle.com/en-us/iaas/Content/Network/Troubleshoot/fastconnecttroubleshoot.htm).

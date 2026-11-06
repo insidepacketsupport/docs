@@ -7,6 +7,7 @@ Once a DIA connection is created, you can do the following:
 
 * Delete the connection
 * Edit the connection to increase or decrease the bandwidth
+* Turn asymmetric routing on or off (DIA BGP connections only)
 * Set up DIA firewall rules
 
 ![Screenshot](../images/dia-manage.png)
@@ -17,6 +18,20 @@ Go to **Build Your Network** and find your DIA connection. Hover over the name a
 
 From here you can use the bandwidth (**BW**) drop-down menu next to the port to increase or decrease the bandwidth (speed). 
 
+## Change asymmetric routing
+
+For [DIA BGP](dia-bgp) connections, you can turn asymmetric routing on or off after the connection is created, without recreating it.
+
+Asymmetric routing allows outbound and return traffic to take different paths through Zayo's network. Turn it on only if you have multiple uplinks using the same ASN and your network design requires asymmetric paths.
+
+<Warning>
+  Turning on asymmetric routing turns off [DIA Firewall](dia-firewall) enforcement, DDoS protection, and network insights for that connection.
+</Warning>
+
+Go to **Build Your Network** and find your DIA BGP connection. Hover over the name and select the edit icon.
+
+Select or clear **Allow asymmetric routing**, and then save your changes.
+
 ## Delete the connection
 
 Go to **Build Your Network** and find your DIA connection. Hover over the name and select the delete icon. 
@@ -24,7 +39,7 @@ Go to **Build Your Network** and find your DIA connection. Hover over the name a
 Note that deleting your DIA connection does not delete your [public IP pool](public-ips). 
 
 <Tip>
-You can also use [InsideIQ](ask-ai) to update your connections. 
+You can also use [DashAI](dash-ai) to update your connections.
 
 For example, "Increase the speed of Demo_DIA to 300 Mbps" or "Delete Demo_DIA"
 </Tip>

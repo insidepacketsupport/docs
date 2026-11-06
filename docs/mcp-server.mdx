@@ -2,7 +2,7 @@
 title: "MCP Server"
 ---
 
-The DynamicLink MCP (Model Context Protocol) server lets you connect any LLM to the DynamicLink platform. 
+The DynamicLink MCP (Model Context Protocol) server lets you connect any LLM to the DynamicLink platform, including Claude, OpenAI, Gemini, and others. 
 
 Because those agents can also reach the other systems and data you control, they can correlate configuration and activity across your entire environment. 
 
@@ -41,3 +41,11 @@ From here you can find the URL and token required to configure your service:
 <Frame>
   ![Mcp 2](/images/mcp-2.png)
 </Frame>
+
+Use these credentials to connect your LLM agent, following the agent's instructions for adding a remote MCP server. The MCP server URL uses the `/mcp/` path.
+
+<Warning>
+  Before DynamicLink 2.16, the MCP server was available at `/broker/mcp/`. If you configured an LLM agent with the old path, update it to use `/mcp/`.
+</Warning>
+
+Authentication tokens are renewed automatically and securely, so your MCP sessions last longer without needing to reconnect.

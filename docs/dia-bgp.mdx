@@ -46,8 +46,13 @@ Select **Internet** and then complete the following fields:
 | --- | --- |
 | **Public IP** | Select **Use BGP**. |
 | **ASN** | Select the approved ASN you want to use for this connection. |
-| **Allow asymmetric routing** | Allows outbound and return traffic to take different network paths through Zayo's network. Most customers leave this disabled, since asymmetric routing prevents proper firewall enforcement on the connection. Enable only if your network design specifically requires asymmetric paths. |
+| **Prefix Assignment** | Select **Manually** to use a BGP-enabled subnet of any size that you specify, instead of an automatically assigned prefix. |
+| **Allow asymmetric routing** | Allows outbound and return traffic to take different network paths through Zayo's network. Most customers leave this disabled, since asymmetric routing prevents proper firewall enforcement and turns off DDoS protection and network insights on the connection. Enable only if you have multiple uplinks using the same ASN and your network design requires asymmetric paths. You can change this setting later. See [Change asymmetric routing](dia-update#change-asymmetric-routing). |
 | **BW** | This will automatically update to match the bandwidth you selected for your port. |
+
+<Warning>
+  **Asymmetric routing turns off security features for the connection.** When you allow asymmetric routing, the connection loses [DIA Firewall](dia-firewall) enforcement, DDoS protection, and network insights. Enable it only if your network design requires asymmetric paths.
+</Warning>
 
 Enter a connection name and then click **Add**.
 

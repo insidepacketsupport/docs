@@ -33,7 +33,17 @@ All API requests require authentication using Bearer tokens. The API uses the `H
 
 To get a Bearer token, you must request one from Zayo here: [Zayo Developer Portal](https://developer.zayo.com/)
 
+<Warning>
+  The OAuth login method changed in DynamicLink 2.16. If you have scripts or automation that authenticate to the API using the previous method, update them to use the new authentication method. Scripts using the old method will fail.
+</Warning>
+
 ## API structure
+
+All API endpoints are available under the `/api/v1/` path.
+
+<Warning>
+  Before DynamicLink 2.16, the API was available under the `/broker/` path. The `/broker/` path will keep working until version 2.17, after which it will be retired. New functionality is only available at `/api/v1/`, so update your integrations to use the new path.
+</Warning>
 
 The DynamicLink API follows RESTful conventions:
 
@@ -54,7 +64,7 @@ Automate repetitive network management tasks:
 
 ```bash
 # Example: Automate DIA provisioning
-curl -X POST "https://api.dynamiclink.zayo.com/tenant/{tenant_name}/dia" \
+curl -X POST "https://api.dynamiclink.zayo.com/api/v1/tenant/{tenant_name}/dia" \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -74,7 +84,7 @@ import requests
 
 def create_cloud_router(tenant_name, router_config):
     response = requests.post(
-        f"https://api.dynamiclink.zayo.com/service/{tenant_name}/connection/connections",
+        f"https://api.dynamiclink.zayo.com/api/v1/service/{tenant_name}/connection/connections",
         headers={"Authorization": f"Bearer {token}"},
         json=router_config
     )
@@ -87,7 +97,7 @@ Build integrations that respond to network events and changes:
 
 ```bash
 # Monitor connection status
-curl -X GET "https://api.dynamiclink.zayo.com/service/{tenant_name}/connection/connections" \
+curl -X GET "https://api.dynamiclink.zayo.com/api/v1/service/{tenant_name}/connection/connections" \
   -H "Authorization: Bearer YOUR_TOKEN"
 ```
 

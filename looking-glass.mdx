@@ -1,0 +1,38 @@
+---
+title: "Looking Glass"
+sidebarTitle: "Looking Glass"
+description: "Test connectivity and troubleshoot your connections with route lookup, ping, traceroute, path MTU, and packet capture."
+---
+
+Looking Glass is a diagnostic tool that helps you identify and resolve connectivity problems. It runs tests from inside the DynamicLink network, so you can see what the network sees.
+
+Access it from **Network > Looking Glass**.
+
+## Available tools
+
+| Tool | Description |
+| --- | --- |
+| **Route Lookup** | Checks whether a route to a destination exists in the routing table. |
+| **Ping** | Tests whether a destination is reachable. |
+| **Traceroute** | Traces the path to a destination hop by hop. |
+| **Path MTU** | Identifies the largest packet size that can travel a network path without fragmentation. |
+| **Packet Capture** | Captures traffic on a connection for detailed analysis. |
+
+## Run tests on a DIA connection
+
+You can run any Looking Glass test, including packet capture, on your [DIA](dia-overview) connections. Select **DIA** in Looking Glass, choose your DIA connection, and then select the test to run.
+
+<Note>
+  If a test fails, make sure ICMP traffic is allowed by your firewall. See [DIA Firewall](dia-firewall).
+</Note>
+
+## Common use cases
+
+- **Confirm a new connection is working**: Ping the remote end of a new connection to confirm it's reachable.
+- **Find where latency is introduced**: Use traceroute to find the hop where latency increases. See [Network Observability](network-observability#interpreting-latency-data).
+- **Troubleshoot dropped or fragmented traffic**: Use Path MTU to check whether large packets are being dropped along the path.
+- **Analyze unexpected traffic**: Run a packet capture to see exactly what's being sent over a connection.
+
+<Tip>
+  [DashAI](dash-ai) can also run these diagnostics for you and explain the results, including decoding packet captures in plain language.
+</Tip>

@@ -1,11 +1,19 @@
 ---
-title: "Submit an ASN in DynamicLink"
-sidebarTitle: "ASNs"
+title: "DIA BGP"
+sidebarTitle: "DIA BGP"
 ---
 
-An Autonomous System Number (ASN) is a unique identifier assigned to your network that allows it to participate in Border Gateway Protocol (BGP) routing on the internet.
+[DIA BGP](dia-overview#dia-bgp) lets you route internet traffic over your Dedicated Internet Access (DIA) connection using your own public IP addresses and Autonomous System Number (ASN).
 
-To use [DIA BGP](/docs/dia-overview#dia-vs-dia-bgp), you must submit your ASN in DynamicLink and have it approved before you can build a connection.
+Before you can configure BGP, you need an ASN that your organization owns, and you must submit it in DynamicLink for approval. Once your ASN is approved, you can create DIA BGP connections with it.
+
+To set up DIA BGP:
+
+1. [Submit your ASN](#submit-an-asn) and wait for it to be approved.
+2. [Create a DIA BGP connection](dia-bgp).
+3. [Configure your router](dia-bgp-router) to establish the BGP session.
+
+An ASN is a unique identifier assigned to your network that allows it to participate in Border Gateway Protocol (BGP) routing on the internet.
 
 <Note>
   You only need to submit an ASN if you're using DIA BGP. Standard DIA connections do not require an ASN.

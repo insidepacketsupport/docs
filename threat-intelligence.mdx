@@ -1,0 +1,27 @@
+---
+title: "Threat Intelligence"
+sidebarTitle: "Threat Intelligence"
+description: "Identify known malicious activity in your network traffic with the built-in DynamicLink Threat Intelligence feed."
+---
+
+Most networking teams only discover problems after users notice something is wrong or after an attack has already begun. DynamicLink Threat Intelligence continuously checks your traffic against known malicious activity, giving you early warning before issues become incidents.
+
+Because Threat Intelligence is built directly into DynamicLink, you get actionable intelligence alongside your existing observability data, without adding another standalone security tool.
+
+## Where you'll see Threat Intelligence
+
+The Threat Intelligence feed enriches the data in:
+
+- **Network insights**: See whether the IPs your traffic reaches are associated with known threats. See [Network Observability](network-observability).
+- **DNS monitoring**: Identify queries to domains associated with phishing, malware, and other cyber threats.
+- **Applications reporting**: Spot risky hostnames among the applications your users connect to. See [Application Observability](application-observability).
+
+Threat Intelligence works together with [domain and IP categories](network-observability#domain-and-ip-categories), which label domains and IPs with content categories, services, GeoIP, and cyber categories.
+
+## Respond to threats
+
+When you find traffic associated with a known threat:
+
+1. Use [Observability Search](observability-search) to investigate the IP or hostname and see which sources are communicating with it.
+2. Ask [DashAI](dash-ai) to analyze the activity and recommend next steps.
+3. Block the traffic with a [Firewall](firewall) or [DIA Firewall](dia-firewall) rule, or with web filtering.

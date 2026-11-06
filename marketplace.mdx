@@ -1,0 +1,116 @@
+---
+title: "Marketplace"
+sidebarTitle: "Marketplace"
+description: "Offer network-based services to other DynamicLink tenants, or connect to services offered in the Marketplace."
+---
+
+The Marketplace (also called public Meet-Me) builds on the [Virtual Meet-Me Room](/docs/meet-me-room). Instead of connecting privately with a single tenant using a key, a **service provider** publishes services on their Ports, and any DynamicLink tenant can browse and connect to them in an automated marketplace.
+
+The Marketplace makes it easier to connect with services such as:
+
+- Regional or niche cloud service providers (CSPs)
+- GPU-as-a-Service (GPUaaS) operators
+- SaaS providers
+- Other network service operators
+
+This page covers both sides of a Marketplace connection:
+
+- [**Offer a service**](#offer-a-service-in-the-marketplace) — For service providers publishing services to other tenants
+- [**Connect to a service**](#connect-to-a-marketplace-service) — For tenants consuming a service from the Marketplace
+
+## Offer a service in the Marketplace
+
+As a service provider, you control:
+
+- The services you create, including name, type, description, and the Ports from your inventory that deliver them
+- The VLAN assigned to each connected customer
+- The bandwidth options available, and the maximum bandwidth per customer
+- Which customers can connect, by approving or declining each request
+
+### Prerequisites
+
+Before you can offer services, make sure that:
+
+- **Public Provider** is enabled for your account. Contact your account team to enable it.
+- You have provisioned Ports with enough bandwidth to serve your customers. These are the Ports your services will be delivered on.
+
+### Create a service
+
+1. Navigate to **Build Your Network > Public Services**.
+2. Click **Add** to create a new service.
+3. Complete the following fields:
+
+| Field | Description |
+| --- | --- |
+| **Service Name** | A meaningful name for the service. |
+| **Service Type** | The type of service you provide: **GPU**, **Hosting**, or **SaaS**. |
+| **Service Link** | The URL of your service or company website. |
+| **Description** | A description of the service that customers see in the Marketplace. |
+| **BW Policies** | The bandwidth options customers can choose from. |
+| **Max BW Per Tenant** | The maximum total bandwidth a single customer can use. |
+| **Port** | The Port used to deliver this service. |
+| **Location** | The location customers see for this Port. |
+
+4. To offer the service in more than one location, click **Add Port** and select another Port and location. Repeat for each location.
+5. Click **Add** to publish the service.
+
+### Approve connection requests
+
+When a customer requests a connection to your service, the request appears as pending on your **Build Your Network** screen.
+
+1. Find the pending request on the **Build Your Network** screen.
+2. Click **Approve** or **Decline**.
+3. If you approve, assign a VLAN for the customer's connection.
+
+After you approve the request, the connection appears under the service on the left side of your Marketplace management screen.
+
+## Connect to a Marketplace service
+
+As a customer, you can connect to any service in the Marketplace from one of your own Ports. The service provider approves your request and assigns the VLAN on their side.
+
+### Prerequisites
+
+Before you connect, make sure you have:
+
+- A provisioned DynamicLink Port with available bandwidth
+- An available VLAN on that Port
+
+### Request a connection
+
+1. Navigate to **Build Your Network > Marketplace**.
+2. Click **Add a Connection**.
+3. Under **"A" Port**, complete the following fields. The "A" Port is your local end of the connection.
+
+| Field | Description |
+| --- | --- |
+| **Port** | Select a Port with available bandwidth. |
+| **VLAN** | If trunking is enabled on the Port, select a VLAN ID, or select **Native** for untagged traffic. |
+
+4. Under **"Z" Port**, select **Marketplace** and complete the following fields:
+
+| Field | Description |
+| --- | --- |
+| **Provider** | Select the Marketplace service provider. |
+| **Location** | Select a location where the provider offers the service. |
+| **BW** | Select a bandwidth from the options the provider offers. |
+
+5. Enter a name for the connection and then click **Add**.
+
+Your request is sent to the service provider for approval. After the provider approves it, the connection becomes active.
+
+<Note>
+  You can filter the **Build Your Network** screen by **Marketplace** to see only your Marketplace connections.
+</Note>
+
+## Best practices
+
+**For service providers**
+
+- **Write clear descriptions**: Customers choose services based on what they see in the Marketplace. Describe what you offer, where, and who it's for.
+- **Set realistic bandwidth limits**: Size **Max BW Per Tenant** so that one customer can't use up the capacity of a shared Port.
+- **Respond to requests quickly**: Connections stay pending until you approve them.
+
+**For customers**
+
+- **Use descriptive names**: Include the provider and location in the connection name (for example, "GPUCo-Dallas") so you can identify the connection easily.
+- **Check the provider's locations**: Choose the location closest to your Port to reduce latency.
