@@ -192,5 +192,67 @@
     "socials": {
       "linkedin": "https://www.linkedin.com/company/zayo-group"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/cloud-router-bgp",
+      "destination": "/docs/cloud-router-bgp"
+    },
+    {
+      "source": "/dia-firewall",
+      "destination": "/docs/dia-firewall"
+    },
+    {
+      "source": "/firewall",
+      "destination": "/docs/firewall"
+    },
+    {
+      "source": "/dia-overview",
+      "destination": "/docs/dia-overview"
+    },
+    {
+      "source": "/cloud-router",
+      "destination": "/docs/cloud-router"
+    },
+    {
+      "source": "/dash-ai",
+      "destination": "/docs/dash-ai"
+    },
+    {
+      "source": "/network-observability",
+      "destination": "/docs/network-observability"
+    },
+    {
+      "source": "/application-observability",
+      "destination": "/docs/application-observability"
+    },
+    {
+      "source": "/l2-l3",
+      "destination": "/docs/l2-l3"
+    },
+    {
+      "source": "/observability-search",
+      "destination": "/intelligent-observability"
+    },
+    {
+      "source": "/docs/meet-me-room",
+      "destination": "/meet-me-room"
+    },
+    {
+      "source": "/docs/threat-intelligence",
+      "destination": "/threat-intelligence"
+    },
+    {
+      "source": "/docs/docs/firewall",
+      "destination": "/docs/firewall"
+    },
+    {
+      "source": "/docs/build-your-network/cloud-links",
+      "destination": "/docs/cloud-links"
+    },
+    {
+      "source": "/docs/build-your-network/ordering-ports",
+      "destination": "/docs/ports"
+    }
+  ]
 }
